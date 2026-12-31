@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Заявка № 853933 · Поток</title>
+    <link rel="icon" href="./icon.svg" />
+    <link rel="preload" href="./fonts/manrope-cyrillic-wght-normal.woff2" as="font" crossorigin />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.mjs" type="module"></script>
+  </head>
+  <body>
+    <a class="skip" href="#items">К товарам</a>
+    <header>
+      <div class="wrap top">
+        <div class="brand"><img src="./icon.svg" width="38" height="34" alt="" />Поток</div>
+        <nav aria-label="Сведения о заявке">
+          <button id="docs">Документы</button>
+          <button id="payer" aria-label="Реквизиты плательщика">Реквизиты</button>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap" id="main">
+      <div id="notice" role="status">Загружаем заявку…</div>
+      <div id="app" hidden>
+        <div class="headline">
+          <h1>Заявка №<span id="number"></span></h1>
+          <button id="demo" aria-label="Демо-сценарии" aria-haspopup="dialog">
+            Демо<span>-сценарии</span>
+          </button>
+        </div>
+        <div class="overview">
+          <section class="hero" aria-label="Ход заявки">
+            <div id="stage" aria-live="polite"></div>
+            <button id="toggle-track" aria-controls="track" aria-expanded="false"></button>
+            <ol class="track" id="track" aria-label="Этапы обработки"></ol>
+          </section>
+          <section class="bill" id="bill" aria-label="Счёт и оплата"></section>
+        </div>
+        <section class="items" id="items" aria-labelledby="listHeading">
+          <div class="tool">
+            <h2 id="listHeading" class="sr">Состав заявки</h2>
+            <div class="filters" role="group" aria-label="По статусу подбора" id="filters"></div>
+            <label class="search" data-icon="search"
+              ><input
+                type="search"
+                id="q"
+                aria-label="Поиск по названию или артикулу"
+                placeholder="Название или артикул"
+                autocomplete="off"
+                maxlength="100"
+            /></label>
+          </div>
+          <div id="pending-note" hidden></div>
+          <span class="sr" id="live" aria-live="polite"></span>
+          <div id="results"></div>
+          <div class="summary" id="sum"></div>
+        </section>
+        <footer>
+          <span>Учебные данные. Счёт не предназначен для оплаты.</span
+          ><button id="reset">Сбросить демо</button>
+        </footer>
+      </div>
+    </main>
+    <dialog id="dialog" aria-labelledby="modal-heading">
+      <div class="dialog-header">
+        <h2 id="modal-heading"></h2>
+        <button class="icon-button" aria-label="Закрыть" id="close" data-icon="x"></button>
+      </div>
+      <div id="modal-body"></div>
+    </dialog>
+    <div class="toast" id="toast" role="status"></div>
+  </body>
+</html>
